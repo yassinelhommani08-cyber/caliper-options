@@ -1,0 +1,271 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Caliper Slide Options</title></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one big orbit stage with a narrow control rail; stacks on phones. Palette: engineering-drawing blue on cool neutrals; part colours match the 2D sketches. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --stage:#e9edf3; --ink:#18202b; --muted:#5b6675; --line:#d5dbe4; --accent:#2f6bd0;
+  --c-body:#5b8fd1; --c-pad:#f2a33a; --c-act:#4caf78; --c-cell:#d62f2f; --c-disc:#b8bec6;
+  --font-head:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--surface:#171e28;--stage:#0d1219;--ink:#e6ebf2;--muted:#95a1b3;--line:#2a3544;--accent:#6c9cf0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151c;--surface:#171e28;--stage:#0d1219;--ink:#e6ebf2;--muted:#95a1b3;--line:#2a3544;--accent:#6c9cf0;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.5;
+  padding-block:20px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--font-head);font-size:26px;line-height:1.15;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;max-width:68ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.stage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden;height:min(68vh,620px);min-height:380px;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+.lbl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--surface);border:1px solid var(--line);color:var(--ink);white-space:nowrap;pointer-events:none}
+.lbl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.hint{position:absolute;left:10px;bottom:8px;font-size:11.5px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel h2{font-family:var(--font-head);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:var(--muted)}
+.ctl label{display:flex;justify-content:space-between;font-weight:500;margin-bottom:2px}
+.ctl output{color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.chk{display:flex;gap:8px;align-items:center;margin:4px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:500;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)} button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+li{display:flex;gap:8px;align-items:flex-start} li i{flex:none;width:11px;height:11px;border-radius:3px;margin-top:4px}
+.info{margin-top:6px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:3px}.info b{color:var(--ink);font-weight:600}
+.note{color:var(--muted);font-size:13px;margin:0}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.stage{height:56vh}}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Caliper Slide Options</h1>
+    <p class="sub">This is the electric brake caliper we are designing for the university's brake test rig. An electric actuator pushes one brake pad onto the disc, and the whole body slides back to pull the other pad on, so both pads grip with the same force. We compared four ways of holding that sliding body; option 4 (a wide block sliding on two bars) is the one we chose. Pick an option, drag to spin the model, and press Play clamp to watch it grip the disc.</p>
+  </header>
+  <div class="grid">
+    <div class="stage" id="stage"><canvas id="cv"></canvas><div id="labels"></div><div class="hint">Dimensions are indicative (disc Ø240 as in the rig CAD, pad gap exaggerated to 8 mm).</div></div>
+    <aside class="panel">
+      <div class="ctl"><label>Slide arrangement</label>
+        <div class="chk"><input type="radio" name="v" id="v0" value="0"><label for="v0">1  Top rails</label></div>
+        <div class="chk"><input type="radio" name="v" id="v1" value="1"><label for="v1">2  Side rails (at the lugs)</label></div>
+        <div class="chk"><input type="radio" name="v" id="v2" value="2"><label for="v2">3  Flexure (leaf springs)</label></div>
+        <div class="chk"><input type="radio" name="v" id="v3" value="3" checked><label for="v3">4  Wide block, bars through body (chosen)</label></div>
+        <div class="info" id="info"></div>
+        <div class="chk" id="rArch" hidden><input type="checkbox" id="tArch"><label for="tArch">Add arch tie over the actuator</label></div>
+        <div class="chk"><input type="checkbox" id="tAcc" checked><label for="tAcc">Stops, centring springs, drag abutments</label></div>
+        <div class="chk" hidden><input type="checkbox" id="tShelf"><label for="tShelf">Actuator on a rear shelf (longer unit)</label></div></div>
+      <div class="ctl"><label for="clamp">Clamp <output id="oc">0%</output></label><input id="clamp" type="range" min="0" max="100" value="0">
+        <p class="note">At 100% the inboard pad moves in and the whole body slides the other way, closing the outboard gap.</p></div>
+      <div class="ctl"><label for="expl">Exploded view <output id="oe">0%</output></label><input id="expl" type="range" min="0" max="100" value="0"></div>
+      <div>
+        <div class="chk"><input type="checkbox" id="tBody" checked><label for="tBody">See-through body</label></div>
+        <div class="chk"><input type="checkbox" id="tDisc" checked><label for="tDisc">Show disc</label></div>
+        <div class="chk"><input type="checkbox" id="tLbl" checked><label for="tLbl">Labels</label></div>
+      </div>
+      <div class="btns"><button id="play">Play clamp</button><button id="reset">Reset view</button></div>
+      <div><h2>Parts</h2><ul>
+        <li><i style="background:var(--c-body)"></i><span>C-body, slides on rails</span></li>
+        <li><i style="background:var(--c-act)"></i><span>Actuator, fixed to the body</span></li>
+        <li><i style="background:var(--c-pad)"></i><span>Pads and backing plate</span></li>
+        <li><i style="background:var(--c-cell)"></i><span>Load cell on the rod</span></li>
+        <li><i style="background:var(--c-disc)"></i><span>Disc (fixed axially)</span></li>
+        <li><i style="background:#c7a23a"></i><span>Stops and centring springs (options 2 and 4)</span></li>
+        <li><i style="background:#b08d3c"></i><span>Drag abutment rails, pad ears hook on them (rails pass through slots in the outboard leg)</span></li></ul></div>
+    </aside>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+var css=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()};
+var stage=document.getElementById('stage'),cv=document.getElementById('cv'),labelsEl=document.getElementById('labels');
+var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(35,1,10,5000);
+var HOME={pos:new THREE.Vector3(-430,300,520),tgt:new THREE.Vector3(-30,70,0)};
+camera.position.copy(HOME.pos);
+var controls=new THREE.OrbitControls(camera,cv);controls.target.copy(HOME.tgt);controls.enableDamping=true;controls.dampingFactor=.08;controls.update();
+scene.add(new THREE.HemisphereLight(0xffffff,0x778899,0.85));
+var dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(-200,400,300);scene.add(dl);
+var dl2=new THREE.DirectionalLight(0xffffff,0.35);dl2.position.set(300,100,-200);scene.add(dl2);
+var GAP=8,Y0=116;
+var edgeMats=[],bodyMats=[];
+function G(name){var g=new THREE.Group();g.name=name;scene.add(g);return g}
+var gBody=G('body'),gAct=G('act'),gOut=G('out'),gRod=G('rod'),gTree=G('tree'),gPad=G('pad'),gDisc=G('disc');
+function mat(c,o){var m=new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.15,transparent:!!(o&&o.t),opacity:(o&&o.op)||1,side:THREE.DoubleSide});return m}
+function edged(mesh,parent){parent.add(mesh);var e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,25),new THREE.LineBasicMaterial({transparent:true,opacity:.45}));mesh.add(e);edgeMats.push(e.material);return mesh}
+function box(p,x0,x1,y0,y1,z0,z1,c,o){var m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat(c,o));m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);return edged(m,p)}
+function cylX(p,x0,x1,y,z,r,c,o){var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,x1-x0,40),mat(c,o));m.rotation.z=Math.PI/2;m.position.set((x0+x1)/2,y,z);return edged(m,p)}
+function anchor(p,x,y,z){var a=new THREE.Object3D();a.position.set(x,y,z);p.add(a);return a}
+var cBody=css('--c-body'),cPad=css('--c-pad'),cAct=css('--c-act'),cCell=css('--c-cell'),cDisc=css('--c-disc');
+// disc: extruded ring, axis = x
+var sh=new THREE.Shape();sh.absarc(0,0,120,0,Math.PI*2,false);var hole=new THREE.Path();hole.absarc(0,0,50,0,Math.PI*2,true);sh.holes.push(hole);
+var dg=new THREE.ExtrudeGeometry(sh,{depth:20,bevelEnabled:false,curveSegments:96});dg.rotateY(Math.PI/2);dg.translate(-10,0,0);
+var disc=new THREE.Mesh(dg,mat(cDisc));gDisc.add(disc);
+// slide hardware, three variants
+var gGV=[G('g0'),G('g1'),G('g2'),G('g3')],gSV=[G('s0'),G('s1'),G('s2'),G('s3')];
+function mounts(g,ytop){[-1,1].forEach(function(sg){box(g,45,110,20,ytop,Math.min(sg*78,sg*92),Math.max(sg*78,sg*92),0x8a929c,{t:true,op:.7});box(g,45,110,20,80,Math.min(sg*92,sg*150),Math.max(sg*92,sg*150),0x8a929c)})}
+// 0 top rails
+box(gGV[0],-125,95,198,208,-78,78,0xc8ced6,{t:true,op:.3});
+[-45,45].forEach(function(z){box(gGV[0],-125,95,190,198,z-8,z+8,0x8a929c);box(gSV[0],-55,25,182,190,z-14,z+14,0x6f7882)});
+mounts(gGV[0],208);
+// 1 side rails, cantilevered from the blocks, body lugs carry carriages
+[-1,1].forEach(function(sg){
+  cylX(gGV[1],-90,110,116,sg*100,14,0x8a929c);
+  box(gGV[1],80,110,-40,150,Math.min(sg*92,sg*150),Math.max(sg*92,sg*150),0x8a929c,{t:true,op:.7});
+  box(gSV[1],-50,15,100,132,Math.min(sg*70,sg*112),Math.max(sg*70,sg*112),0x6f7882);
+});
+// 2 flexure: two leaf springs from a top plate to the body bridge
+box(gGV[2],-125,95,230,240,-78,78,0xc8ced6,{t:true,op:.3});mounts(gGV[2],240);
+var LEAVES=[];
+[-50,20].forEach(function(x){
+  box(gGV[2],x-9,x+9,222,230,-50,50,0x8a929c);box(gSV[2],x-9,x+9,182,190,-50,50,0x6f7882);
+  var geo=new THREE.BoxGeometry(3,32,90,1,16,1);var m=new THREE.Mesh(geo,mat(0xe0b64a));m.position.set(x,206,0);gGV[2].add(m);
+  LEAVES.push({m:m,orig:geo.attributes.position.array.slice(),x:x});
+});
+function bendLeaves(d){LEAVES.forEach(function(l){var p=l.m.geometry.attributes.position;for(var i=0;i<p.count;i++){var v=(l.orig[i*3+1]+16)/32;var sm=3*v*v-2*v*v*v;p.array[i*3]=l.orig[i*3]+d*(1-sm)}p.needsUpdate=true;l.m.geometry.computeVertexNormals()})}
+// 3 wide block body, bars run straight through it, cantilevered from the blocks (no yoke)
+var archG=new THREE.Group();gGV[3].add(archG);archG.visible=false;
+[-1,1].forEach(function(sg){
+  cylX(gGV[3],-112,110,116,sg*100,14,0x9aa2ac);
+  cylX(archG,-165,-112,116,sg*100,14,0x9aa2ac);
+  box(gGV[3],80,110,-40,150,Math.min(sg*92,sg*150),Math.max(sg*92,sg*150),0x8a929c,{t:true,op:.7});
+  var m=box(gSV[3],-70,40,85,172,Math.min(sg*70,sg*125),Math.max(sg*70,sg*125),cBody,{t:true,op:.4});bodyMats.push(m.material);
+  cylX(gSV[3],-66,-42,116,sg*100,20,0x6f7882);cylX(gSV[3],14,38,116,sg*100,20,0x6f7882);
+});
+// optional arch tie: posts either side, crossbar passes over the actuator
+[-1,1].forEach(function(sg){box(archG,-165,-148,100,176,Math.min(sg*88,sg*112),Math.max(sg*88,sg*112),0x8a929c)});
+box(archG,-165,-148,164,176,-112,112,0x8a929c);
+// C-body (see-through)
+function bodyBox(x0,x1,y0,y1,z0,z1){var m=box(gBody,x0,x1,y0,y1,z0,z1,cBody,{t:true,op:.4});bodyMats.push(m.material);return m}
+bodyBox(-70,-58,80,182,-70,70);bodyBox(28,40,80,182,-70,70);bodyBox(-70,40,168,182,-70,70);
+// actuator + mount
+var actShort=cylX(gAct,-185,-110,Y0,0,42,cAct),actLong=cylX(gAct,-240,-110,Y0,0,42,cAct);actLong.visible=false;
+// optional rear shelf, bolted to the body, carries a longer actuator
+var shelfG=new THREE.Group();gBody.add(shelfG);shelfG.visible=false;
+box(shelfG,-235,-58,62,74,-64,64,0x7d8793);box(shelfG,-92,-58,62,80,-64,64,0x7d8793);
+[-1,1].forEach(function(sg){box(shelfG,-210,-196,74,86,-26,26,0x7d8793);box(shelfG,-150,-136,74,86,-26,26,0x7d8793)});
+[-52,44].forEach(function(z){var m=box(gAct,-110,-70,95,140,z,z+8,cBody,{t:true,op:.7});bodyMats.push(m.material)});
+// outboard pad
+box(gOut,18,28,92,140,-50,50,cPad);
+// inboard pad + backing
+box(gPad,-28,-18,92,140,-50,50,cPad);box(gPad,-36,-28,95,137,-45,45,0xd98a1f);
+// whiffle tree
+[-35,35].forEach(function(z){}); 
+[Y0-17,Y0+17].forEach(function(yc){
+  box(gTree,-44,-40,yc-4,yc+4,-35,35,0x8db2e3);box(gTree,-48,-44,yc-4,yc+4,-4,4,0x6f98d0);
+  [-25,25].forEach(function(z){box(gTree,-40,-36,yc-4,yc+4,z-4,z+4,0x555e6a)});
+});
+box(gTree,-52,-48,Y0-21,Y0+21,-4,4,0x6f98d0);
+// rod + load cell
+cylX(gRod,-150,-52,Y0,0,9,0x4a525c);cylX(gRod,-100,-84,Y0,0,18,cCell);
+// stops + centring springs (options 2 and 4), drag abutment rails (all options)
+var SPR=[];
+function helixGeo(len){var pts=[],turns=7,n=turns*20;for(var i=0;i<=n;i++){var a=i/n*turns*2*Math.PI;pts.push(new THREE.Vector3(len*i/n,19*Math.cos(a),19*Math.sin(a)))}return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),n*2,1.8,6,false)}
+var stopsG=[null,new THREE.Group(),null,new THREE.Group()];gGV[1].add(stopsG[1]);gGV[3].add(stopsG[3]);
+function addStops(g,xHome,xFace,xSeat){
+  [-1,1].forEach(function(sg){
+    var z=sg*100;
+    cylX(g,xHome,xHome+12,116,z,20,0xc7a23a);                 // min (home) stop collar, fixed to the rail
+    cylX(g,xSeat-10,xSeat,116,z,22,0xc7a23a);                 // spring seat, fixed to the rail
+    cylX(g,xSeat,xFace-11,116,z,17,0xc7a23a);                 // max-stop sleeve inside the spring (11 mm gap vs 8 mm drawn stroke)
+    var m=new THREE.Mesh(helixGeo(xFace-xSeat),mat(0xc0c6cf));m.position.set(xSeat,116,z);g.add(m);
+    SPR.push({m:m,x:xSeat,L0:xFace-xSeat,last:xFace-xSeat});
+  });
+}
+addStops(stopsG[3],40,-70,-96);addStops(stopsG[1],15,-50,-76);
+var gAbut=G('abut');
+[-1,1].forEach(function(sg){
+  cylX(gAbut,-45,95,148,sg*59,6,0xb08d3c);
+  box(gAbut,80,95,140,156,Math.min(sg*59,sg*92),Math.max(sg*59,sg*92),0xb08d3c);
+  box(gPad,-36,-28,138,156,Math.min(sg*50,sg*68),Math.max(sg*50,sg*68),0xd98a1f);
+  box(gOut,18,28,138,156,Math.min(sg*50,sg*68),Math.max(sg*50,sg*68),cPad);
+});
+// anchors for labels
+var L=[
+ {a:anchor(gAct,-147,Y0+42,0),t:'Actuator (bolted to body)',ox:-70,oy:-40,c:cAct},
+ {a:anchor(gRod,-92,Y0+18,0),t:'Load cell in rod',ox:-60,oy:60,c:cCell},
+ {a:anchor(gTree,-42,Y0+21,0),t:'Whiffle tree',ox:-70,oy:95,c:'#8db2e3'},
+ {a:anchor(gPad,-23,140,45),t:'Inboard pad',ox:-10,oy:-70,c:cPad},
+ {a:anchor(gOut,23,140,45),t:'Outboard pad',ox:70,oy:-45,c:cPad},
+ {a:anchor(gBody,34,182,66),t:'C-body (slides)',ox:90,oy:-10,c:cBody},
+ {a:anchor(gDisc,0,-120,0),t:'Disc',ox:0,oy:0,c:cDisc},
+ {v:0,a:anchor(gGV[0],60,198,70),t:'Rails + carriages',ox:110,oy:-30,c:'#8a929c'},
+ {v:0,a:anchor(gGV[0],78,80,121),t:'Mounting blocks',ox:110,oy:40,c:'#8a929c'},
+ {v:1,a:anchor(gGV[1],-60,116,100),t:'Side rails (cantilever)',ox:-30,oy:-60,c:'#8a929c'},
+ {v:1,a:anchor(gSV[1],-17,132,100),t:'Carriage lugs on body',ox:60,oy:-55,c:'#6f7882'},
+ {v:1,a:anchor(gGV[1],95,40,121),t:'Mounting blocks',ox:80,oy:40,c:'#8a929c'},
+ {v:2,a:anchor(gGV[2],-50,206,45),t:'Leaf-spring flexures',ox:-90,oy:-35,c:'#e0b64a'},
+ {v:2,a:anchor(gGV[2],78,80,121),t:'Mounting blocks',ox:110,oy:40,c:'#8a929c'},
+ {v:3,a:anchor(gGV[3],-120,125,100),t:'Bars through the body',ox:-40,oy:-70,c:'#9aa2ac'},
+ {v:3,f:'acc',a:anchor(gGV[3],46,136,100),t:'Min (home) stop',ox:95,oy:25,c:'#c7a23a'},
+ {v:3,f:'acc',a:anchor(gGV[3],-88,138,100),t:'Max stop + spring',ox:-20,oy:80,c:'#c7a23a'},
+ {v:1,f:'acc',a:anchor(gGV[1],21,136,100),t:'Min (home) stop',ox:95,oy:25,c:'#c7a23a'},
+ {v:1,f:'acc',a:anchor(gGV[1],-68,138,100),t:'Max stop + spring',ox:-20,oy:80,c:'#c7a23a'},
+ {f:'acc',a:anchor(gAbut,30,148,59),t:'Drag abutment rail',ox:30,oy:-80,c:'#b08d3c'},
+ {f:'acc',a:anchor(gPad,-32,156,-59),t:'Pad ears hook on rail',ox:-90,oy:-40,c:'#d98a1f'},
+ {v:3,f:'arch',a:anchor(archG,-156,176,100),t:'Arch tie (optional)',ox:-30,oy:-95,c:'#8a929c'},
+ {f:'shelf',a:anchor(shelfG,-215,62,0),t:'Actuator shelf',ox:-50,oy:55,c:'#7d8793'},
+ {v:3,a:anchor(gSV[3],-54,129,100),t:'Bushings in body',ox:70,oy:-55,c:'#6f7882'},
+ {v:3,a:anchor(gGV[3],95,40,121),t:'Mounting blocks',ox:80,oy:40,c:'#8a929c'}
+];
+L.forEach(function(l){var d=document.createElement('div');d.className='lbl';d.innerHTML='<i style="background:'+l.c+'"></i>'+l.t;labelsEl.appendChild(d);l.el=d});
+// state
+var $=function(i){return document.getElementById(i)};
+var clampV=0,explV=0,playing=false,playT=0;
+var EX={act:-80,rod:-55,tree:-30,pad:-8,out:55,body:0,ground:0,disc:0};
+var variant=3;
+var INFO=[
+ ['Friction','low, rolling carriages'],['Stability','very stiff, but a tall bracket'],['Look','techy, easy to read'],['Watch','bracket height; rail alignment']],
+ INFO1=[['Friction','low, rolling carriages'],['Stability','good, symmetric; rails cantilever from the blocks'],['Look','closest to the existing caliper'],['Watch','rail overhang; keep carriages long']],
+ INFO2=[['Friction','none, no stick-slip or wear'],['Stability','stiff sideways, soft along the slide'],['Look','cleanest, nothing sliding'],['Watch','stroke ~2 mm; adds a small spring force (calibrate it out); leaves drawn thick and 8 mm stroke for clarity']];
+var INFO3=[['Friction','low with linear ball bushings in the bores'],['Stability','good: clamp loop stays inside the body; drag goes to pad abutments, not the bars'],['Look','closest to the current caliper, just wider'],['Watch','bar sag under body weight; line-bore both holes together; heavier body']];
+var INFOS=[INFO,INFO1,INFO2,INFO3];
+function updLbl(){L.forEach(function(l){l.show=(l.v===undefined||l.v===variant)&&(l.f!=='arch'||$('tArch').checked)&&(l.f!=='acc'||$('tAcc').checked)&&(l.f!=='shelf'||$('tShelf').checked)})}
+function showVariant(){
+  for(var i=0;i<4;i++){gGV[i].visible=gSV[i].visible=(i===variant)}
+  updLbl();$('rArch').hidden=true;
+  document.getElementById('info').innerHTML=INFOS[variant].map(function(r){return '<span><b>'+r[0]+':</b> '+r[1]+'</span>'}).join('');
+  apply();
+}
+function apply(){
+  var t=clampV,e=explV;
+  var sl=-GAP*t,inb=GAP*t;
+  gBody.position.x=sl+EX.body*e;gAct.position.x=sl+EX.act*e;gOut.position.x=sl+EX.out*e;
+  gRod.position.x=inb+EX.rod*e;gTree.position.x=inb+EX.tree*e;gPad.position.x=inb+EX.pad*e;
+  for(var i=0;i<4;i++){gSV[i].position.x=sl+EX.body*e;gGV[i].position.y=40*e-25;gSV[i].position.y=-25}
+  [gBody,gAct,gOut,gRod,gTree,gPad].forEach(function(g){g.position.y=-25});
+  bendLeaves(sl+EX.body*e);
+  gAbut.position.y=40*e-25;
+  SPR.forEach(function(q){var L=q.L0+sl+EX.body*e;if(Math.abs(L-q.last)>0.05){q.m.geometry.dispose();q.m.geometry=helixGeo(L);q.last=L}});
+}
+function edgeCol(){var dark=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);edgeMats.forEach(function(m){m.color.set(dark?0xffffff:0x000000);m.opacity=dark?.3:.45})}
+edgeCol();matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',edgeCol);
+new MutationObserver(edgeCol).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function resize(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+window.addEventListener('resize',resize);resize();
+$('clamp').oninput=function(){clampV=this.value/100;$('oc').textContent=this.value+'%';apply()};
+$('expl').oninput=function(){explV=this.value/100;$('oe').textContent=this.value+'%';apply()};
+$('tBody').onchange=function(){bodyMats.forEach(function(m){m.opacity=$('tBody').checked?.4:1})};
+$('tAcc').onchange=function(){stopsG[1].visible=stopsG[3].visible=gAbut.visible=this.checked;updLbl()};
+$('tArch').onchange=function(){archG.visible=this.checked;updLbl()};
+$('tShelf').onchange=function(){shelfG.visible=this.checked;actLong.visible=this.checked;actShort.visible=!this.checked;updLbl()};
+$('tDisc').onchange=function(){gDisc.visible=$('tDisc').checked};
+$('tLbl').onchange=function(){labelsEl.hidden=!$('tLbl').checked};
+$('reset').onclick=function(){camera.position.copy(HOME.pos);controls.target.copy(HOME.tgt);controls.update()};
+$('play').onclick=function(){playing=!playing;playT=0;this.textContent=playing?'Stop':'Play clamp'};
+var v=new THREE.Vector3();
+function frame(ts){
+  if(playing){playT+=0.012;var k=(Math.sin(playT*Math.PI*1.2-Math.PI/2)+1)/2;clampV=k;$('clamp').value=Math.round(k*100);$('oc').textContent=Math.round(k*100)+'%';apply()}
+  controls.update();renderer.render(scene,camera);
+  var w=stage.clientWidth,h=stage.clientHeight;
+  if(!labelsEl.hidden)L.forEach(function(l){l.a.getWorldPosition(v);v.project(camera);var vis=v.z<1&&l.show!==false;l.el.style.display=vis?'':'none';l.el.style.transform='translate('+((v.x*.5+.5)*w)+'px,'+((-v.y*.5+.5)*h)+'px) translate(-50%,-50%) translate('+l.ox+'px,'+l.oy+'px)'});
+  requestAnimationFrame(frame)}
+document.querySelectorAll('input[name=v]').forEach(function(r){r.onchange=function(){variant=+r.value;showVariant()}});showVariant();requestAnimationFrame(frame);
+window.__ready=true;
+})();
+</script>
+
+</body></html>
